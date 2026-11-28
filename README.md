@@ -1,34 +1,57 @@
 # g1-ultra
 
-Copie durcie du module `suversal/warehouse` (`Google_Ultra.sgmodule`) : même rewrite de SKU,
-sans l'upload de diagnostic vers le webhook de l'auteur (`DIAG = false`), script hébergé ici pour
-que le module reste valable si le dépôt d'origine disparaît.
+Module Shadowrocket (iOS) qui réécrit les identifiants de produits renvoyés par `one.google.com`
+pour que l'app Google One propose les **paliers Ultra au tarif legacy** au lieu du tarif actuel :
 
-- Module : `g1-ultra.sgmodule`
-- Script : `g1.js` (remplacements : `g1.ios.20tb.m.v2` → `g1.ios.20tb.m`, `g1.ios.30tb.ai.pro.m` → `g1.ios.30tb.m`)
+| Source affichée | SKU envoyé au StoreKit |
+| --- | --- |
+| `g1.ios.20tb.m.v2` (Ultra 20 TB) | `g1.ios.20tb.m` |
+| `g1.ios.30tb.ai.pro.m` (Ultra 30 TB) | `g1.ios.30tb.m` |
 
-## Installation (Shadowrocket, iOS)
+Copie durcie de `suversal/warehouse` → `Google_Ultra.sgmodule` : le script est hébergé ici,
+le diagnostic n'est plus envoyé au webhook de l'auteur (`DIAG = false`), et il est auditable
+(2 remplacements de chaînes, aucune autre logique).
 
-Scanne le QR : `qr.png`
+## Prérequis
 
-1. `gh`/navigateur : ouvrir
+- iPhone + **Shadowrocket** (les modules `.sgmodule` sont du format Surge ; Loon/Stash demandent une conversion).
+- **Apple ID dont la région est la Turquie** : c'est là que le tarif legacy est cassé (₺2 949,99 ≈ 585 ¥
+  pour le 30 TB, ₺1 989,99 ≈ 395 ¥ pour le 20 TB). Avec un Apple ID US, le même SKU sort à 99,99 $,
+  avec un Apple ID FR au tarif legacy français — toujours sous le prix Ultra actuel, mais sans le gros rabais.
+- Le compte Google qui souscrit doit être celui de l'appareil ; le paiement passe par l'App Store,
+  pas par une carte liée au compte Google.
+- L'app Google One **doit être installée et à jour**.
+
+## Installation
+
+1. Scanner `qr.png` (ou ouvrir ce lien sur l'iPhone) :
    `shadowrocket://add/module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsylvqin%2Fg1-ultra%2Fmain%2Fg1-ultra.sgmodule`
-2. Accepter l'ajout du module, vérifier qu'il est activé.
-3. Réglages → certificat : installer + approuver le CA Shadowrocket (Réglages iOS → Général → VPN et gestion de l'appareil → Profil téléchargé).
-4. Activer le MITM et laisser le module actif.
-5. Ouvrir l'app Google One, aller sur l'offre Google AI Ultra : le prix doit être celui du palier sans suffixe.
+2. Accepter le module, vérifier qu'il est **activé**.
+3. Configuration → `(i)` → **Décryptage HTTPS** → activer, générer le CA, installer le profil,
+   puis Réglages iOS → Général → VPN et gestion de l'appareil → **faire confiance au certificat**
+   (Réglages → Général → À propos → Réglages de confiance des certificats).
+4. Fermer complètement l'app Google One (swipe), la rouvrir, aller sur l'offre Ultra.
+5. Vérifier le prix dans la fenêtre App Store **avant** de confirmer.
 
 ## Vérification
 
-Journal Shadowrocket, filtre `[g1]` : lignes `-> ... x1` = rewrite appliqué.
-`[g1] 未命中任何规则` = rien à réécrire sur cette page.
+Journal Shadowrocket, filtre `[g1]` :
+
+- `g1.ios.30tb.ai.pro.m -> g1.ios.30tb.m x1` = réécriture appliquée.
+- `未命中任何规则` = aucun SKU à réécrire sur cette page (mauvais écran, cache, ou module inactif).
 
 ## Si l'achat échoue
 
-Désactiver le module, relancer l'achat. Le rewrite ne touche qu'aux identifiants affichés ;
-si le StoreKit renvoie une erreur, c'est que le SKU cible n'est pas achetable dans la région/compte.
+`购买交易未完成` / « achat non abouti » = le SKU cible n'est pas achetable avec cet Apple ID
+ou Apple a retiré le produit. Désactiver le module, relancer l'achat au prix normal.
 
-## Note
+## Notes
 
-La règle `REJECT-NO-DROP` coupe **tout** QUIC (UDP/443) de l'appareil ; les autres apps
-retombent en HTTP/2, comportement normal. Retirer la règle si un jeu ou une app casse.
+- La règle `REJECT-NO-DROP` coupe **tout** QUIC (UDP/443) de l'appareil, sinon le MITM ne voit
+  rien des apps Google. Les autres apps retombent en HTTP/2 — normal ; retirer la règle si un jeu casse.
+- Le module est un outil de **prix**, pas un contournement de compte : les droits Ultra sont bien
+  attachés au compte Google après achat, et l'abonnement se gère/gère l'annulation dans
+  Réglages → App Store → Abonnements.
+- Toolbox plus complète, avec panneau local, templates commutables et suivi de survie des SKU :
+  [Dgkncn/g1-acq-plus](https://github.com/Dgkncn/g1-acq-plus) (défaut actuel : Pro 5 TB à 0,29 $,
+  pas Ultra). Origine : [crhywun/g1-acq](https://github.com/crhywun/g1-acq).
