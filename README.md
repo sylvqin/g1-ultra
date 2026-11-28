@@ -9,6 +9,8 @@ que le module reste valable si le dépôt d'origine disparaît.
 
 ## Installation (Shadowrocket, iOS)
 
+Scanne le QR : `qr.png`
+
 1. `gh`/navigateur : ouvrir
    `shadowrocket://add/module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsylvqin%2Fg1-ultra%2Fmain%2Fg1-ultra.sgmodule`
 2. Accepter l'ajout du module, vérifier qu'il est activé.
