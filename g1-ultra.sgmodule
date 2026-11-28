@@ -1,0 +1,13 @@
+#!name=G1 Ultra
+#!desc=Google One /ai 网页响应改写（Ultra SKU → 同容量另一定价档）+ 屏蔽 HTTP3 让 MITM 能拦到
+#!system=ios
+
+[Rule]
+# Google app 走 HTTP/3 时 MITM 拦不到，必须把 QUIC 掐掉（回落 TCP）
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP
+
+[Script]
+g1 = type=http-response,pattern=^https:\/\/one\.google\.com\/,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/sylvqin/g1-ultra/main/g1.js
+
+[MITM]
+hostname = %APPEND% one.google.com, payments.google.com, play.googleapis.com
