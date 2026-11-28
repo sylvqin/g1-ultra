@@ -12,6 +12,32 @@ Copie durcie de `suversal/warehouse` → `Google_Ultra.sgmodule` : le script est
 le diagnostic n'est plus envoyé au webhook de l'auteur (`DIAG = false`), et il est auditable
 (2 remplacements de chaînes, aucune autre logique).
 
+## Ce que ça donne (prix relevés le 28/11/2026)
+
+| | Prix public France | Prix public Turquie | Turquie + module |
+| --- | --- | --- | --- |
+| Ultra 5x (20 TB) | 99,99 €/mois | ₺4 749,99 (≈ 85 €) | **₺1 989,99 (≈ 36 €)** |
+| Ultra 20x (30 TB) | 219,99 €/mois | ₺8 999,99 (≈ 162 €) | **₺2 949,99 (≈ 53 €)** |
+
+Sources : `one.google.com/intl/fr|tr_tr/about/google-ai-plans` pour le web, fiche App Store
+`apps.apple.com/tr/app/google/id284815942` pour les prix IAP (Ultra 20 TB / 30 TB).
+Soit −64 % et −76 % face au tarif français, sur un abonnement mensuel qui se renouvelle.
+Ultra se partage en groupe familial (jusqu'à 6 comptes) : ≈ 9 €/personne sur la base 30 TB.
+
+## Ultra gratuit ?
+
+Pas d'essai gratuit officiel sur Ultra. Deux pistes sans abonnement, toutes deux côté Android
+et à durée limitée :
+
+- `moxi000/google-ultra` (Frida + Play Billing) : essai **12 mois à 0 $** sur `g1.play.20tb`.
+  Viral le 17/11, la promo a été retirée par Google dès le lendemain pour la plupart des comptes ;
+  testable sans risque avec `--list` (n'ouvre pas le paiement). Compte US + carte + Android root.
+- `g1.ai.ultra.3months_ip_90p.acq` / `g1.20tb.3months_ip_90p.acq` (1 % du prix, 3 mois) :
+  annoncés vivants le 21/11, annoncés retirés le 26/11 sur Play.
+
+Aucune des deux ne se fait depuis iOS : c'est le StoreKit Apple qui est instrumenté ici,
+pas le Play Billing.
+
 ## Prérequis
 
 - iPhone + **Shadowrocket** (les modules `.sgmodule` sont du format Surge ; Loon/Stash demandent une conversion).
