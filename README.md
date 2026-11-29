@@ -44,9 +44,16 @@ pas le Play Billing.
 - **Apple ID dont la région est la Turquie** : c'est là que le tarif legacy est cassé (₺2 949,99 ≈ 585 ¥
   pour le 30 TB, ₺1 989,99 ≈ 395 ¥ pour le 20 TB). Avec un Apple ID US, le même SKU sort à 99,99 $,
   avec un Apple ID FR au tarif legacy français — toujours sous le prix Ultra actuel, mais sans le gros rabais.
-- Le compte Google qui souscrit doit être celui de l'appareil ; le paiement passe par l'App Store,
-  pas par une carte liée au compte Google.
+- Un **compte Google neuf, jamais abonné** (l'offre Ultra n'apparaît pas sur un compte qui a déjà
+  souscrit). Le pays du compte Google n'a pas à être la Turquie : c'est l'Apple ID qui fixe la devise,
+  et le paiement passe par l'App Store, pas par une carte liée au compte Google.
 - L'app Google One **doit être installée et à jour**.
+
+## Deux transports possibles
+
+Ce module est la variante « téléphone seul » (Shadowrocket). La même réécriture se fait aussi depuis un
+PC avec Reqable + proxy Wi-Fi : voir `reqable/README.md`. Le module est plus robuste (rien à laisser
+allumé, et il coupe QUIC) ; Reqable évite d'installer Shadowrocket.
 
 ## Installation
 
